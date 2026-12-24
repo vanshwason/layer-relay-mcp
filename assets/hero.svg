@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Describe the edit. Watch it happen.</title>
+  <desc id="d">Animation: a typed request "Remove the lamp post, warm it up, export PNG" becomes four tool calls (select, content_aware_fill, adjust, export_image) while a picture of a sunset loses its lamp post and turns warmer.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1022"/><stop offset="1" stop-color="#171c36"/></linearGradient>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#7c9cff"/><stop offset=".55" stop-color="#b48cff"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27335f"/><stop offset="1" stop-color="#7d8fc4"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".06"/></pattern>
+    <clipPath id="card"><rect width="1200" height="440" rx="28"/></clipPath>
+    <clipPath id="box"><rect x="64" y="236" width="500" height="56" rx="12"/></clipPath>
+    <clipPath id="canvas"><rect x="688" y="98" width="432" height="272" rx="6"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .g1 { animation: drift 14s ease-in-out infinite alternate; }
+    .g2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
+    .type { transform: translateX(400px); animation: type 12s infinite; }
+    .caret { animation: blink 1s steps(2, start) infinite; }
+    .chip { animation: 12s infinite both; }
+    .c1 { animation-name: c1; } .c2 { animation-name: c2; } .c3 { animation-name: c3; } .c4 { animation-name: c4; }
+    .ants { opacity: 0; animation: ants 12s infinite, march .6s linear infinite; }
+    .post { opacity: 0; animation: post 12s infinite; }
+    .warm { opacity: .3; animation: warm 12s infinite; }
+    .toast { animation: c4 12s infinite both; }
+    @keyframes drift { to { transform: translate(40px, 24px); } }
+    @keyframes type { 0% { transform: translateX(0); animation-timing-function: steps(44, end); } 25%, 100% { transform: translateX(400px); } }
+    @keyframes blink { to { visibility: hidden; } }
+    @keyframes c1 { 0%, 26% { opacity: 0; transform: translateY(6px); } 29%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes c2 { 0%, 38% { opacity: 0; transform: translateY(6px); } 41%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes c3 { 0%, 50% { opacity: 0; transform: translateY(6px); } 53%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes c4 { 0%, 62% { opacity: 0; transform: translateY(6px); } 65%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes ants { 0%, 26% { opacity: 0; } 29%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+    @keyframes march { to { stroke-dashoffset: -11; } }
+    @keyframes post { 0%, 40% { opacity: 1; } 46%, 96% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes warm { 0%, 51% { opacity: 0; } 58%, 95% { opacity: .3; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="440" fill="url(#bg)"/>
+    <circle class="g1" cx="170" cy="50" r="180" fill="#5b7cff" opacity=".34" filter="url(#blur)"/>
+    <circle class="g2" cx="1040" cy="430" r="200" fill="#ff8a5c" opacity=".2" filter="url(#blur)"/>
+    <rect width="1200" height="440" fill="url(#dots)"/>
+
+    <!-- left: words -->
+    <rect x="64" y="52" width="232" height="28" rx="14" fill="#7c9cff" fill-opacity=".1" stroke="#7c9cff" stroke-opacity=".45"/>
+    <text class="sans" x="180" y="71" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1.6" fill="#b9c6ff">OPEN SOURCE · MCP SERVER</text>
+    <text class="sans" x="62" y="140" font-size="50" font-weight="800" letter-spacing="-1" fill="#fff">Describe the edit.</text>
+    <text class="sans" x="62" y="198" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#acc)">Watch it happen.</text>
+
+    <!-- the request, typed -->
+    <rect x="64" y="236" width="500" height="56" rx="12" fill="#090d1b" stroke="#2a3358"/>
+    <text class="mono" x="80" y="270" font-size="15" fill="#7c9cff">›</text>
+    <text class="mono" x="98" y="270" font-size="15" fill="#e6eaff" textLength="396" xml:space="preserve">Remove the lamp post, warm it up, export PNG</text>
+    <g clip-path="url(#box)"><g class="type">
+      <rect x="97" y="246" width="470" height="36" fill="#090d1b"/>
+      <rect class="caret" x="98" y="254" width="2" height="20" fill="#b48cff"/>
+    </g></g>
+
+    <!-- the tool calls it turns into -->
+    <g class="mono" font-size="13" fill="#d7defc">
+      <g class="chip c1"><rect x="64" y="314" width="92" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="80" cy="328" r="4" fill="#6ee7a8"/><text x="92" y="333">select</text></g>
+      <g class="chip c2"><rect x="166" y="314" width="180" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="182" cy="328" r="4" fill="#6ee7a8"/><text x="194" y="333">content_aware_fill</text></g>
+      <g class="chip c3"><rect x="356" y="314" width="92" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="372" cy="328" r="4" fill="#6ee7a8"/><text x="384" y="333">adjust</text></g>
+      <g class="chip c4"><rect x="458" y="314" width="132" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="474" cy="328" r="4" fill="#6ee7a8"/><text x="486" y="333">export_image</text></g>
+    </g>
+    <text class="sans" x="64" y="390" font-size="14" fill="#96a0c6">31 tools  ·  Windows + macOS  ·  no script execution  ·  stays on your computer</text>
+
+    <!-- right: the picture being edited -->
+    <rect x="672" y="52" width="464" height="336" rx="14" fill="#090d1b" stroke="#2a3358"/>
+    <circle cx="694" cy="75" r="5" fill="#3a4470"/><circle cx="712" cy="75" r="5" fill="#3a4470"/><circle cx="730" cy="75" r="5" fill="#3a4470"/>
+    <text class="mono" x="904" y="80" text-anchor="middle" font-size="12" fill="#96a0c6">sunset.jpg</text>
+    <g clip-path="url(#canvas)">
+      <rect x="688" y="98" width="432" height="272" fill="url(#sky)"/>
+      <circle cx="1010" cy="214" r="36" fill="#ffe0b0"/>
+      <path d="M688 290 Q780 226 870 270 T1120 250 V370 H688Z" fill="#3c4a82"/>
+      <path d="M688 330 Q800 280 920 318 T1120 300 V370 H688Z" fill="#232c55"/>
+      <g class="post"><rect x="801" y="204" width="5" height="130" fill="#0d1124"/><rect x="792" y="196" width="23" height="9" rx="3" fill="#0d1124"/><circle cx="803.500" cy="208" r="4" fill="#ffd27a"/></g>
+      <rect class="warm" x="688" y="98" width="432" height="272" fill="#ff7a3c"/>
+      <rect class="ants" x="782" y="186" width="43" height="156" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <g class="toast"><rect x="912" y="330" width="196" height="28" rx="14" fill="#090d1b" fill-opacity=".85" stroke="#6ee7a8" stroke-opacity=".6"/><circle cx="928" cy="344" r="4" fill="#6ee7a8"/><text class="mono" x="940" y="349" font-size="12" fill="#d7ffe8">saved sunset-warm.png</text></g>
+    </g>
+  </g>
+</svg>
