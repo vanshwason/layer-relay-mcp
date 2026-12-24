@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Describe the edit. Watch it happen. A typed request becomes four tool calls: select, content_aware_fill, adjust, export_image.">
+<img src="docs/assets/hero.svg" width="100%" alt="Describe the edit. Watch it happen. A typed request becomes four tool calls: select, content_aware_fill, adjust, export_image.">
 
 # Layer Relay
 
@@ -73,7 +73,7 @@ Documents and layers are named by id or exact name; leave them out to use the ac
 
 ## How it works
 
-<img src="assets/flow.svg" width="100%" alt="AI assistant, then server.mjs over stdio, then the Layer Relay plug-in over HTTP on 127.0.0.1, then Photoshop through its UXP API">
+<img src="docs/assets/flow.svg" width="100%" alt="AI assistant, then server.mjs over stdio, then the Layer Relay plug-in over HTTP on 127.0.0.1, then Photoshop through its UXP API">
 
 - **`server.mjs`** is the MCP server: one file, no dependencies. It checks every input before anything reaches Photoshop.
 - **`plugin/`** is a small UXP plug-in that shows up in Photoshop as **Layer Relay**. It loads when Photoshop starts, asks the server for work, and runs only the fixed operations written in `plugin/main.js`.
