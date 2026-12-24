@@ -5,7 +5,7 @@
 # Layer Relay
 
 **MCP server and plug-in for Adobe Photoshop.**<br>
-Let Claude or any other AI assistant work in the Photoshop on your own computer.<br>
+Let Claude or any other AI assistant control and automate the Photoshop on your own computer.<br>
 31 checked tools, one undo step per edit, nothing sent anywhere.
 
 ![Windows and macOS](https://img.shields.io/badge/Windows%20%7C%20macOS-171c36?style=flat-square)

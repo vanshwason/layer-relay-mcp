@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Layer Relay: MCP server for Adobe Photoshop, for Claude and other AI assistants</title>
-<meta name="description" content="Free, open-source MCP server and plug-in that lets Claude or any other AI assistant edit images in the Adobe Photoshop on your own computer. 31 checked tools, local only, Windows and macOS.">
+<meta name="description" content="Control and automate Adobe Photoshop with Claude or any other AI assistant. Layer Relay is a free, open-source MCP server and plug-in: 31 checked tools, local only, Windows and macOS.">
 <link rel="canonical" href="https://vanshwason.github.io/layer-relay-mcp/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Layer Relay: MCP server for Adobe Photoshop, for Claude and other AI assistants">
-<meta property="og:description" content="Free, open-source MCP server and plug-in that lets Claude or any other AI assistant edit images in the Adobe Photoshop on your own computer. 31 checked tools, local only, Windows and macOS.">
+<meta property="og:description" content="Control and automate Adobe Photoshop with Claude or any other AI assistant. Layer Relay is a free, open-source MCP server and plug-in: 31 checked tools, local only, Windows and macOS.">
 <meta property="og:url" content="https://vanshwason.github.io/layer-relay-mcp/">
 <style>*{box-sizing:border-box}body{margin:0;background:#0b0e1e;color:#d9def5;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:24px 20px 56px}img{max-width:100%;height:auto;display:block;border-radius:14px}
@@ -25,15 +25,15 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid #262d5c;font-size:.
 <main>
 <img src="assets/hero.svg" width="1200" height="440" alt="Describe the edit. Watch it happen. A typed request becomes four tool calls: select, content_aware_fill, adjust, export_image.">
 <h1>Layer Relay</h1>
-<p class="sub">An open-source MCP server for Adobe Photoshop. Works with Claude and other AI assistants.</p>
+<p class="sub">An open-source MCP server for Adobe Photoshop. Control Photoshop with Claude or any other AI assistant.</p>
 <p>Layer Relay is a free, open-source <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) server with a small plug-in for Adobe Photoshop. Connect it to Claude Code, Claude Desktop or any other MCP client, type what you want, and the assistant does the work in the Photoshop on your own computer: opening files, editing layers, removing objects, adding text, adjusting colour and exporting.</p>
 <p><a class="btn" href="https://github.com/vanshwason/layer-relay-mcp">Get it on GitHub</a><a class="btn ghost" href="#setup">Set-up steps</a></p>
 
-<h2>What you can ask for</h2>
+<h2>Automate Photoshop in plain words</h2>
 <blockquote>Open C:\Pictures\street.jpg, remove the lamp post, warm the colours a little and export it as a PNG next to the original.</blockquote><blockquote>Make a 1080 by 1350 poster with a dark blue background and the title &quot;Open day&quot; in large white text, then save it as a PSD.</blockquote><blockquote>Crop this photo to 16:9, sharpen it slightly and show me a preview before you export.</blockquote>
 <p>If Photoshop is closed, the first request starts it.</p>
 
-<h2 id="setup">Set it up in three steps</h2>
+<h2 id="setup">Set up the Photoshop MCP server in three steps</h2>
 <p>You need <a href="https://nodejs.org">Node.js</a> 18 or later, Adobe Photoshop 25.0 or later (tested on 28.x), and an assistant that speaks MCP. It runs on Windows and macOS.</p>
 <ol>
 <li>Download it and install the plug-in (no admin rights needed):
@@ -46,7 +46,7 @@ For Claude Desktop and other clients, the <a href="https://github.com/vanshwason
 <li>Restart Photoshop once so it loads the plug-in, then ask for an edit in plain words.</li>
 </ol>
 
-<h2>The 31 tools</h2>
+<h2>The 31 Photoshop tools your assistant can use</h2>
 <dl><dt>Look</dt><dd><code>photoshop_status</code> <code>list_documents</code> <code>get_layers</code> <code>list_fonts</code> <code>preview</code></dd><dt>Documents</dt><dd><code>create_document</code> <code>open_document</code> <code>close_document</code> <code>save_psd</code> <code>export_image</code></dd><dt>Layers</dt><dd><code>add_layer</code> <code>edit_layer</code> <code>arrange_layer</code> <code>duplicate_layer</code> <code>delete_layer</code> <code>transform_layer</code> <code>place_image</code></dd><dt>Text</dt><dd><code>add_text</code> <code>edit_text</code></dd><dt>Paint</dt><dd><code>fill</code> <code>content_aware_fill</code> <code>draw_shape</code></dd><dt>Whole image</dt><dd><code>resize_image</code> <code>resize_canvas</code> <code>crop</code> <code>rotate_canvas</code></dd><dt>Colour and filters</dt><dd><code>adjust</code> (brightness, levels, curves, hue) <code>apply_filter</code> (blurs, sharpen, high pass)</dd><dt>Select, undo, quit</dt><dd><code>select</code> <code>undo</code> <code>quit_photoshop</code></dd></dl>
 
 <h2>Built to be safe</h2>
@@ -58,6 +58,7 @@ For Claude Desktop and other clients, the <a href="https://github.com/vanshwason
 
 <h2>Questions</h2>
 <dl>
+<dt>Can Claude control Photoshop?</dt><dd>Yes, with a connector like this one. Add Layer Relay to Claude Code or Claude Desktop, and Claude can open, edit and export files in your own copy of Photoshop.</dd><dt>Does it generate images with AI?</dt><dd>No. Layer Relay has no image generator of its own. The AI is your assistant, which drives Photoshop&#x27;s regular tools, such as content-aware fill, adjustments and filters.</dd><dt>Can it automate repetitive Photoshop work?</dt><dd>Yes. Ask for the same steps on several files, for example resize, sharpen and export, and the assistant runs them one after another.</dd>
 <dt>Is this an official Adobe or Anthropic product?</dt><dd>No. Layer Relay is an independent, MIT-licensed project. You need your own licensed copy of Adobe Photoshop.</dd>
 <dt>Which assistants does it work with?</dt><dd>Any client that speaks the Model Context Protocol. It was built and tested with Claude Code.</dd>
 <dt>Does it work on a Mac?</dt><dd>The same files and steps are written for macOS, but so far it has only been run on Windows. Reports from Mac users are welcome on GitHub.</dd>
