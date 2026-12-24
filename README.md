@@ -5,7 +5,7 @@
 # Layer Relay
 
 **MCP server and plug-in for Adobe Photoshop.**<br>
-Let an AI assistant work in the Photoshop on your own computer.<br>
+Let Claude or any other AI assistant work in the Photoshop on your own computer.<br>
 31 checked tools, one undo step per edit, nothing sent anywhere.
 
 ![Windows and macOS](https://img.shields.io/badge/Windows%20%7C%20macOS-171c36?style=flat-square)
@@ -58,7 +58,7 @@ If Photoshop is closed, the first tool call starts it.
 
 ## Tools
 
-| | |
+| Group | Tools |
 |---|---|
 | **Look** | `photoshop_status` `list_documents` `get_layers` `list_fonts` `preview` |
 | **Documents** | `create_document` `open_document` `close_document` `save_psd` `export_image` |
@@ -101,6 +101,8 @@ Documents and layers are named by id or exact name; leave them out to use the ac
 - **Remove:** delete the `local.layer-relay_*` folder from the plugins folder above, then `claude mcp remove layer-relay -s user`.
 
 </details>
+
+For Adobe Premiere Pro, see the sister project [Sequence Relay](https://github.com/vanshwason/sequence-relay-mcp).
 
 ## Trademarks
 
