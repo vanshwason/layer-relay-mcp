@@ -11,7 +11,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const PORT = 47614; // keep in sync with setup.mjs; Timeline Relay (the sister project) uses 47613
+const PORT = 47614; // keep in sync with setup.mjs; Sequence Relay (the sister project) uses 47613
 const IDLE_MS = 5 * 60_000; // free the port after this long without Photoshop commands, so other chats can use it
 const HOLD_MS = 10_000; // how long a plugin poll waits for a command
 const CONNECT_WAIT_MS = Number(process.env.LAYER_RELAY_CONNECT_WAIT_MS || 8000);
